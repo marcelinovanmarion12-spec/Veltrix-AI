@@ -15,7 +15,7 @@ export default function Agents() {
         <div className="grid md:grid-cols-2 gap-4">{agents.map((a) => (
           <div key={a.id} className="glass p-5"><div className="flex items-center gap-3"><Icon name={a.icon} className="text-violet-300" /><h2 className="font-semibold">{a.name}</h2></div>
             <p className="text-sm text-violet-100/70 mt-2">{a.description || "No description"}</p>
-            <p className="text-xs text-violet-300/70 mt-2">{a.brain_mode === "all" ? "ALL BRAINS" : `${a.brains.length} brains`} · {a.model}</p>
+            <p className="text-xs text-violet-300/70 mt-2">{a.brain_mode === "all" ? "ALL BRAINS" : `${a.brains?.length ?? 0} brains`} · {a.model}</p>
             <div className="flex gap-2 mt-4"><Link className="btn btn-ghost text-sm" href={`/dashboard/agents/${a.id}`}>Edit</Link><Link className="btn btn-primary text-sm" href={`/dashboard/agents/${a.id}/preview`}>Preview</Link><button className="btn btn-ghost text-sm" onClick={() => del(a.id)}>Delete</button></div></div>))}</div>}
     </div>
   );
