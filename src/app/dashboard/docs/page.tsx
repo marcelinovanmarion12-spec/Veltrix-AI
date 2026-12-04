@@ -1,0 +1,4 @@
+export default function Docs() {
+  const steps = ["Create an agent: Create AI Agent → name it and write instructions.", "Drag brains from the left library onto the canvas (or choose ALL BRAINS). Click a brain to configure it.", "Press Save, then Preview to chat with the agent using your saved configuration.", "Green = ready, amber = demo mode (add the API key), red = needs setup (connect the service).", "Connect Slack/Discord/webhooks in Integrations so agents can send notifications.", "Build automations in Workflows: Trigger → Agent → Condition → Notify, then Run."];
+  return <div className="max-w-3xl"><h1 className="font-display text-3xl font-bold mb-4">Documentation</h1><ol className="space-y-3 list-decimal pl-5">{steps.map((s) => <li key={s} className="glass p-3 list-item">{s}</li>)}</ol></div>;
+}
