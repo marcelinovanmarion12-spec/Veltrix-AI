@@ -32,8 +32,8 @@ export default function ChatBox({ endpoint, extra, initial = [], initialConversa
           const e = JSON.parse(p.replace(/^data: /, ""));
           if (e.type === "conversation") setConv(e.id);
           else if (e.type === "text") patch((m) => ({ ...m, content: m.content + e.text }));
-          else if (e.type === "tool_start") patch((m) => ({ ...m, tools: [...(m.tools ?? []), { name: e.name, status: "running" }] }));
-          else if (e.type === "tool_result") patch((m) => ({ ...m, tools: (m.tools ?? []).map((t) => (t.name === e.name && t.status === "running" ? { ...t, status: "done", result: e.result } : t)) }));
+          else if (e.type === "tool_start") patch((m) => ({ ...m, tools: [...(m.tools ?? []), { name: e.name, status: "running" as const }] }));
+          else if (e.type === "tool_result") patch((m) => ({ ...m, tools: (m.tools ?? []).map((t) => (t.name === e.name && t.status === "running" ? { ...t, status: "done" as const, result: e.result } : t)) }));
           else if (e.type === "error") patch((m) => ({ ...m, content: m.content + `\n\n**Error:** ${e.message}` }));
         }
       }
